@@ -1,0 +1,26 @@
+Execute the stored procedures:
+
+-- Run cursor-based version
+CALL process_students();
+
+-- Run set-based version (inserts same data again)
+CALL process_students_nocursor();
+
+-- See logs
+SELECT * FROM logs;
+
+Explanation:
+
+The above SQL code demonstrates two different approaches to processing student records in a database: one using a cursor and the other using set-based operations.
+1. Cursor-Based Approach:
+   - The `process_students` stored procedure uses a cursor to iterate through each student record in the `students` table.
+   - For each student, it checks if the student's age is greater than 18.
+   - If the condition is met, it inserts a log entry into the `logs` table indicating that the student is an adult.
+   - This approach processes one row at a time, which can be less efficient for large datasets.
+2. Set-Based Approach:
+   - The `process_students_nocursor` stored procedure uses a single `INSERT ... SELECT` statement to insert log entries for all students older than 18 in one operation.
+   - This method leverages SQL's ability to handle sets of data, making it generally more efficient and faster, especially for large tables.
+
+   Conclusion:
+    - The cursor-based approach is more procedural and can be easier to understand for those familiar with imperative programming.  
+    - The set-based approach is more efficient and takes advantage of SQL's strengths in handling large volumes of data.
